@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Relay Controller</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body>
+    <!-- APP HEADER -->
+    <header class="app-header">
+        <h2>Smart Relay Controller</h2>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <div id="login_section">
+        <h3>Sign In</h3>
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+            autocomplete="email"
+        >
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="current-password"
+        >
+        <button class="btn btn-login" onclick="login()">SIGN IN</button>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" style="display: none;">
+        <div class="dashboard-header">
+            <h3>Relay Control</h3>
+            <button class="btn btn-login" onclick="logout()">SIGN OUT</button>
+        </div>
+        <hr>
+        <div class="button-group">
+            <button id="led_on_press" class="btn btn-led_on" onclick="led_ON()">RELAY ON</button>
+            <button id="led_off_press" class="btn btn-led_off" onclick="led_OFF()">RELAY OFF</button>
+        </div>
+    </div>
+
+    <!-- LOGIN STATUS -->
+    <p id="login_status" style="display: flex;">
+        Status: Not signed in
+    </p>
+    
+    <!-- RELAY STATUS & TIMER CARD -->
+    <div class="status-card">
+        
+        <!-- LEFT: RELAY STATUS -->
+        <div id="led_voltage">
+            <span id="led_ui_text">RELAY STATUS</span>
+            <span id="led_ui_status" class="led led-off"></span>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <!-- RIGHT: SEPARATED COUNTDOWN & TIMER INPUT -->
+        <div class="timer-group">
+            <div class="timer-block">
+                <span class="block-label">COUNTDOWN</span>
+                <div class="timer-box">
+                    <span id="timer_text">-</span>
+                </div>
+            </div>
+
+            <div class="timer-block">
+                <span class="block-label">SET (SEC)</span>
+                <div class="timer-input">
+                    <span><input type="number" id="timer_seconds" value="60" min="1" placeholder="60"></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
