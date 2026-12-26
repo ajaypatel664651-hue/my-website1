@@ -9,9 +9,8 @@ git add .
 git commit -m "Deploy website to GitHub Pages" || echo "No new changes to commit"
 git push -u origin "$BRANCH"
 
-echo ""
-read -sp "Paste your GitHub Personal Access Token (ghp_...): " TOKEN
-echo ""
+# Read the saved token directly from Git's credential store
+TOKEN=$(printf "protocol=https\nhost=github.com\n" | git credential fill | grep "^password=" | cut -d= -f2)
 
 RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
   -H "Accept: application/vnd.github+json" \
