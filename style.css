@@ -38,6 +38,7 @@ body {
 /* CARDS */
 #login_section,
 #dashboard,
+#power_status,
 .status-card {
   background: #ffffff;
   padding: 20px;
@@ -171,7 +172,8 @@ hr {
 }
 
 /* LEFT: RELAY STATUS */
-#led_voltage {
+#led_voltage,
+#power_status {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -188,14 +190,14 @@ hr {
   text-align: center;
 }
 
-#led_ui_status.led {
+#led_ui_status.led,
+#power_ui_status.led  {
   width: 34px;
   height: 34px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.25);
   transition: all 0.25s ease;
 }
-
 .led-tristate {
   background-color: #facc15;
   box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);

@@ -102,19 +102,33 @@ window.logout = async function () {
 
 const ledDot = document.getElementById("led_ui_status");
 const ledText = document.getElementById("led_ui_text");
+
+const powerDot = document.getElementById("power_ui_status");
+const powerText = document.getElementById("power_ui_text");
+
 const relayRef = ref(database, "devices/relay1");
 
 function update_led_UI(isOn) {
   if (isOn) {
     ledDot.className = "led led-on"; // Or "led led-green"
     ledText.textContent = "LED ON";
+    
+    powerDot.className = "led led-on"; // Or "led led-green"
+    powerText.textContent = "POWER ON";
+
     lock_button("led_on_press");
   } else {
     ledDot.className = "led led-off";
     ledText.textContent = "LED OFF";
+    
+    powerDot.className = "led led-off";
+    powerText.textContent = "POWER OFF";
+
     unlock_button("led_on_press");
   }
 }
+
+
 
 // LED ON
 window.led_ON = async function () {
