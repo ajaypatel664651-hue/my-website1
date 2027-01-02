@@ -50,30 +50,31 @@
         Status: Not signed in
     </p>
     
-    <!-- RELAY STATUS & TIMER CARD -->
-    <div class="status-card">
+
+    <div class="status-window">
         
-        <!-- LEFT: RELAY STATUS -->
-        <div id="led_voltage">
-            <span id="led_ui_text">RELAY STATUS</span>
-            <span id="led_ui_status" class="led led-off"></span>
+        <div id="relay_status">
+            <span id="relay_ui_status_text">RELAY STATUS</span>
+            <span id="relay_ui_status_led" class="led led-off"></span>
         </div>
 
         <div class="vertical-divider"></div>
 
-        <!-- RIGHT: SEPARATED COUNTDOWN & TIMER INPUT -->
         <div class="timer-group">
-            <div class="timer-block">
-                <span class="block-label">COUNTDOWN</span>
+            <div class="timer_countdown_block">
                 <div class="timer-box">
-                    <span id="timer_text">-</span>
+                    <span>COUNTDOWN</span>
+                    <br>
+                    <span id="minutes_text">0</span>:<span id="seconds_text">0</span>
                 </div>
             </div>
 
-            <div class="timer-block">
-                <span class="block-label">SET (SEC)</span>
+            <div class="timer_set">
+                <span>SET</span>
                 <div class="timer-input">
-                    <span><input type="number" id="timer_seconds" value="60" min="1" placeholder="60"></span>
+                <span id="minutes_text"><input type="number" value="0" min="0" max="6"></span>
+                :
+                <span id="seconds_text"><input type="number" value="59" min="0" max="59"></span>
                 </div>
             </div>
         </div>

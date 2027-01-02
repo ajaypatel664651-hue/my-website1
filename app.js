@@ -31,6 +31,8 @@ authReady.then(() => {
     console.error("Authentication initialization error:", error);
 });
 
+document.getElementById("minutes_text").innerHTML = 0;
+document.getElementById("seconds_text").innerHTML = 59;
 
 function read_auth_state(user) {
   if (user) {
@@ -162,16 +164,21 @@ function read_led_status(snapshot) {
 
 let count;
 let timer;
+let seconds
+let minutes;
 
 function start_timer() 
 {
-    count = document.getElementById("timer_seconds").value;
+    seconds = Number(document.getElementById("timer_seconds").value);
+    minutes = Number(document.getElementById("timer_minutes").value);
+    count = (minutes*60) + seconds;
     timer = setInterval(countdown, 1000);
 }
 
 function countdown() 
 {
-    document.getElementById("timer_text").innerHTML = count;
+    document.getElementById("minutes_text").innerHTML = Math.floor(count / 60);
+    document.getElementById("seconds_text").innerHTML = count % 60;
     console.log(count);
     count--;
     if (count < 0) 
@@ -191,4 +198,5 @@ function lock_button(button_id) {
 function unlock_button(button_id) {
     document.getElementById(button_id).disabled = false;
 }
+
 

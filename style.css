@@ -38,8 +38,7 @@ body {
 /* CARDS */
 #login_section,
 #dashboard,
-#power_status,
-.status-card {
+#status-window {
   background: #ffffff;
   padding: 20px;
   border-radius: 16px;
@@ -226,34 +225,17 @@ hr {
   align-items: center;
   gap: 14px; /* Extra spacing separating Countdown and Set Input */
   flex-shrink: 0;
+  background-color: #1e1e24;
 }
 
-.timer-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.block-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: #6b7280;
-  letter-spacing: 0.5px;
-}
-
-.timer-box,
-.timer-input {
-  width: 64px;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-}
-
-/* READ-ONLY LIVE COUNTDOWN (Dark Screen) */
 .timer-box {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.timer-box span:first-child {
   background: #111827;
   color: #38f5a4;
   font-family: 'Courier New', monospace;
@@ -262,43 +244,16 @@ hr {
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-/* EDITABLE TIMER INPUT (Distinct White Input Box with Border) */
-.timer-input {
-  background: #f8fafc;
-  border: 2px solid #cbd5e1;
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-}
-
-.timer-input:focus-within {
-  background: #ffffff;
-  border-color: #6200ee;
-  box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.15);
-}
-
-.timer-input span {
-  width: 100%;
-  height: 100%;
-  display: flex;
-}
-
-#timer_seconds {
-  width: 100%;
-  height: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #111827;
+#minutes_text,
+#seconds_text {
+    display: inline;
+    
+  background: #111827;
+  color: #38f5a4;
   font-family: 'Courier New', monospace;
-  font-size: 20px;
+  font-size: 32px;
   font-weight: bold;
-  text-align: center;
-  padding: 0;
-  -moz-appearance: textfield;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-#timer_seconds::-webkit-outer-spin-button,
-#timer_seconds::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
+
